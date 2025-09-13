@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA</title>
+</head>
+<body>
+    <style>
+            body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            background-color: rgb(37, 37, 37);
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            }
+
+            h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #c0392b;
+            }
+
+            .qa {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            }
+
+            .qa:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+
+            .qa h2 {
+            font-size: 18px;
+            margin: 0;
+            color: #2c3e50;
+            }
+
+            .qa .answer {
+            margin-top: 10px;
+            line-height: 1.5;
+            display: none; /* hidden by default */
+            color: #555;
+            }
+            #bt_back{
+            width: 120px;
+            height: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            background-color: #555;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            }
+            #bt_back:hover{
+                transform: scale(1.2);
+                font-family: Arial, sans-serif;
+            }
+    </style>
+    <h1>Tell us, Agni</h1>
+    <div class="qa">
+        <h2 class="question">Why are "they" pronouns being used in this interview with your pet?</h2>
+        <p class="answer">This creature irritates me so much, as if I had at least 5 normal pets, so it ain't possible this thing is only one. Thats why. Anakt, why hast thou forsaken me?</p>
+    </div>
+    <div class="qa">
+        <h2 class="question">Why do you allow the pet to be such a rebel besides your conservative style?</h2>
+        <p class="answer">At first I tried to make them fit in on the mold, and I still wish I succeded. I cry everytime I see the disgrace that they became. But I researched calmly and realized I had to make sacrifices to reach my goal, given by Anakt.Some people really enjoy polemics and controversial behavior in artists. If I bring this kind of people to Wisdom's fanbase, maybe they have a chance. Sometimes, we have to sacrifice a small principle for a bigger one, don't we?</p>
+    </div>
+    <div class="qa">
+        <h2 class="question">Where is the record player nowadays?</h2>
+        <p class="answer">I throwed it away, and I don't care about what happens to it afterwards.</p>
+    </div>
+    <div class="qa">
+        <h2 class="question">How do you survive beside having such a fragile constitution?</h2>
+        <p class="answer">I am everything but fragile, my only weakness is just ridiculous, but it can be avoided easily. I just don't let my pet drink any water, and it makes things more simple.</p>
+    </div>
+    <button id="bt_back">Go back</button>
+    <script>
+        const bt_back = document.querySelector("#bt_back")
+        bt_back.addEventListener("click", ()=>{
+            window.location.href = "answer.html";
+        })
+        document.addEventListener("DOMContentLoaded", () => {
+        const questions = document.querySelectorAll(".qa");
+
+        questions.forEach((qa) => {
+            const answer = qa.querySelector(".answer");
+            const question = qa.querySelector(".question");
+
+            question.addEventListener("click", () => {
+            // toggle answer visibility
+            const isVisible = answer.style.display === "block";
+            answer.style.display = isVisible ? "none" : "block";
+            });
+        });
+        });
+    </script>
+</body>
+</html>
+
+<!--<h1>Tell us, Agni</h1>
+    <div class="qa">
+        <h2>Why are "they" pronouns being used in this interview with your pet?</h2>
+        <p>This creature irritates me so much, as if I had at least 5 normal pets, so it ain't possible this thing is only one. Thats why.</p>
+    </div>
+    <div class="qa">
+        <h2>Why do you allow the pet to be such a rebel besides your conservative style?</h2>
+        <p>At first I tried to make them fit in on what the mold, and I still wish I did. I cry everytime I see the disgrace that they became. But I researched calmly and realized I had to make sacrifices to reach my goal, given by Anakt.</p>
+        <h2>Which is?</h2>
+        <p>Some people really enjoy polemics and controversial behavior in artists. If I bring this kind of people to Wisdom's fanbase, maybe they have a chance. Sometimes, we have to sacrifice a small principle for a bigger one, don't we?</p>
+    </div>
+    <div class="qa">
+        <h2>Where is the record player nowadays?</h2>
+        <p>I throwed it away, and I don't care about what happens to it afterwards.</p>
+    </div>
+    <div class="qa">
+        <h2>How do you survive beside having such a fragile constitution?</h2>
+        <p>I am everything but fragile, my only weakness is just ridiculous, but it can be avoided easily. I just don't let my pet drink any water, and it makes things more simple.</p>
+        <h2>You do know humans need water to survive, don't you?</h2>
+        <p>They can drink anywhere else but my house.</p>
+    </div>-->

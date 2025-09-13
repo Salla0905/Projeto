@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Wisdom's Memory Archive</title>
+</head>
+<body>
+    <audio id="background-music" src="images/OMORI Calming_Emotional Music with Rain Sounds [-sk4mYC16GE].mp3" autoplay loop></audio>
+    <h1>Wisdom's Memory Archive</h1>
+    <div class="respostas">
+        <div class="card">
+            <p>A</p>
+            <input type="text" id="inputA">
+        </div>
+        <div class="card">
+            <p>B</p>
+            <input type="text" id="inputB">
+        </div>
+        <div class="card">
+            <p>C</p>
+            <input type="text" id="inputC">
+        </div>
+        <div class="card">
+            <p>D</p>
+            <input type="text" id="inputD">
+        </div>   
+    </div>
+    <div class="botoes">
+        <button id="bt_send" class="bt">Send</button>
+        <button id="bt_help" class="bt">Help</button>
+        <button id="bt_play" class="bt">background music</button>
+    </div>
+
+    <div class="modal-overlay">
+        <div class="modal-container">
+            <h2>Help</h2>
+            <br>
+            <p>Pay attention to punctuation of the phrases</p>
+            <p><a href="https://youtu.be/76Af7qFLfb4?si=gsZrBqKrhYNbqL08">A</a></p>
+            <p><a href="images/enigmaB.jpeg">B</a></p>
+            <p><a href="https://docs.google.com/document/d/1Ab2-2QtrSdiv941vWlE7_ZJCPjDBQnyt9gaK6X7mLHk/edit?usp=drivesdk">C</a></p>
+            <p><a href="https://docs.google.com/document/d/1E1qiqbv6RwA4kx0GqAlZ-sMO64aeSHNWpAGhQTNgzzk/edit?usp=drivesdk">D</a></p>
+            <br>
+            <button class="bt" id="bt_fechar">Close</button>
+        </div>
+    </div>
+    <div class="modal-overlay2">
+        <div class="modal-container">
+            <h2>Success</h2>
+            <br>
+            <p>Now you are allowed to view this archive. Please, make sure to acknowlegde that all the informations here are confidential.</p>
+            <br>
+            <p>May Anakt bless your path. Unlike their's.</p>
+            <br>
+            <button class="bt" id="bt_avancar">Move on</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="illness.css">
+    <title>Problems</title>
+</head>
+<body>
+    <div class="content">
+        <audio id="background-music" src="images/Her & the Sea [09R4LQb71wg].mp3" autoplay loop></audio>
+        <h1>Problems</h1>
+        <h2>Here you can see everything that is wrong with their constitution</h2>
+        <div class="Text">
+            <div class="problem">
+                <div class="title">Synesthesia</div>
+                <div class="description">They got all the 5 senses working as usual, some even more sensitive than the rest, however their condition called "Synesthesia" mix their audition with other senses like vision, palate and/or smell. Until now we could not find any indications their touch is also affected, however we fear it might overwhelm them depending on who they go against on stage and/or other sounds that might come with the music. As an example, once, they throwed up after listening to other human pet voice, alleaging it tasted like "shit".</div>
+            </div>
+            <div class="problem">
+                <div class="title">Emotional Instability</div>
+                <div class="description">It's not something new that many humans are emotional, making them have incomprehemsible attitudes. They're one of them. However, we suspect it's condition come from a fragile mental state, inherited by past experiences. This happens a lot to weak humans, and they are no different, though the pressure to try not to be a weak human makes it worse. Ridiculous, all humans are weak in their own way.</div>
+            </div>
+            <div class="problem">
+                <div class="title">Missing/Damaged body parts</div>
+                <div class="description">Due to their owner's irresponsability, they can't feel anything on their back anymore, after it was burned after severe punishments. They also no longer have a right ear, and are uncapable of listening on that side. Speaking of their head, its left side is quite sensible after their new name was sewn there. After a recent <a href="incident.html">incident</a>, their legs ache each time they try to walk (amputation is being considered, and their owner just said to do wheatever Anakt decided).</div>
+            </div>
+            <div class="problem">
+                <div class="title">Homossexuality</div>
+                <div class="description">Usual human beings seek for the opposite sex's attention. However, unlike other female born humans, they seek for the same. This was seen during the projections of the <a href="memory.html">Memory Experiment</a>. Besides being a problem, it's not the first time the condition is found in human beings, it still MUST be corrected, hence, we've been planing a "correction program" for them.</div>
+            </div>
+        </div>
+        <button id="bt_back">Go back</button>
+        <button id="bt_music">Background-music</button>
+    </div>
+    <script>
+        const bt_back = document.querySelector("#bt_back")
+        bt_back.addEventListener("click", ()=>{
+            window.location.href = "answer.html";
+        })
+        const bgMusic = document.getElementById("background-music");
+        const bt_music = document.querySelector("#bt_music")
+        bt_music.addEventListener("click", ()=>{
+                bgMusic.volume = 0.4; // optional
+                bgMusic.play().catch((err) => {
+                console.warn("Autoplay blocked:", err);
+        });
+        document.removeEventListener("click", playMusic); // play only once
+        })
+    </script>
+</body>
+</html>

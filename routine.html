@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Routine</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-papErFq1zF7EACk9lC2TxlZbzDlLjfJAjTWLM6RzGbTyoOVqaQbhdhK8ZsmFxK6WBX0D7CexOkt47tEEdFz1qA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <style>
+    body {
+  background-color: rgb(37, 37, 37);
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+}
+
+/* Card */
+.card {
+  color: #ffffff;
+  border-radius: 15px;
+  padding: 1.5rem;
+  text-align: center;
+  width: 220px;
+  max-width: 90%; /* shrink on small screens */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.3s ease;
+  background: rgb(104, 14, 14);
+  flex-shrink: 0;
+  margin: 0 auto 1rem auto; /* center and space */
+}
+
+/* Button */
+.btn {
+  width: 120px;
+  max-width: 100%;
+  height: 50px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  background-color: #555;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  margin: 2rem auto;
+  width: 90%;
+  max-width: 1200px;
+  padding-bottom: 2rem;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.4s ease-in-out;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: red;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+  z-index: 10;
+}
+
+.carousel-btn.prev {
+  left: 0.5rem;
+}
+
+.carousel-btn.next {
+  right: 0.5rem;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.modal-content {
+  background-color: #333;
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+
+.open-modal {
+  display: flex;
+}
+
+.extra {
+  display: flex;
+  flex-wrap: wrap; /* allow wrapping */
+  width: 100%;
+  justify-content: space-evenly;
+  gap: 1rem;
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  .card {
+    width: 45%; /* 2 per row */
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    width: 100%; /* stack cards */
+  }
+
+  .carousel-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    width: 100px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <h1>Wisdom's Routine</h1>
+  <h3>It is quite important to keep the subject monitored...</h3>
+  <br><br><br>
+  <div class="carousel">
+    <div class="carousel-track">
+      <div class="card"><h3>Monday</h3><button class="btn ver-mais">See more</button></div>
+      <div class="card"><h3>Tuesday</h3><button class="btn ver-mais">See more</button></div>
+      <div class="card"><h3>Wednesday</h3><button class="btn ver-mais">See more</button></div>
+      <div class="card"><h3>Thursday</h3><button class="btn ver-mais">See more</button></div>
+      <div class="card"><h3>Friday</h3><button class="btn ver-mais">See more</button></div>
+      <div class="card"><h3>Saturday</h3><button class="btn ver-mais">See more</button></div>
+      <div class="card"><h3>Sunday</h3><button class="btn ver-mais">See more</button></div>
+    </div>
+
+    <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+    <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <audio id="background-music" src="images/Love in memory (Instrumental) [kJKw7XFehrY].mp3" autoplay loop></audio>
+  <div class="extra">
+      <button id="bt_back" class = "btn">Go back</button>
+      <button id="bt_music" class="btn">Background-music</button>
+  </div>
+
+  <!-- Modal opcional -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2 id="modalTitle">Day</h2>
+      <p id="modalDesc">Activities or content for this day.</p>
+      <button class="btn" onclick="modal.classList.remove('open-modal')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const bt_back = document.querySelector("#bt_back")
+      bt_back.addEventListener("click", ()=>{
+        window.location.href = "answer.html";
+      })
+    const bgMusic = document.getElementById("background-music");
+        const bt_music = document.querySelector("#bt_music")
+        bt_music.addEventListener("click", ()=>{
+                bgMusic.volume = 0.4; // optional
+                bgMusic.play().catch((err) => {
+                console.warn("Autoplay blocked:", err);
+        });
+        document.removeEventListener("click", playMusic); // play only once
+        })
+
+    const track = document.querySelector('.carousel-track');
+    const cards = Array.from(track.children);
+    const cardWidth = cards[0].offsetWidth + 16;
+
+    // Clone os cards para criar efeito de looping
+    cards.forEach(card => {
+      const clone = card.cloneNode(true);
+      track.appendChild(clone);
+    });
+
+    let index = 0;
+
+    function updateCarousel() {
+      track.style.transition = 'transform 0.5s ease-in-out';
+      track.style.transform = `translateX(-${index * cardWidth}px)`;
+    }
+
+    function nextSlide() {
+      index++;
+      updateCarousel();
+      if (index === cards.length) {
+        setTimeout(() => {
+          track.style.transition = 'none';
+          index = 0;
+          track.style.transform = `translateX(0px)`;
+        }, 500);
+      }
+    }
+
+    function prevSlide() {
+      if (index === 0) {
+        track.style.transition = 'none';
+        index = cards.length;
+        track.style.transform = `translateX(-${index * cardWidth}px)`;
+        setTimeout(() => {
+          track.style.transition = 'transform 0.5s ease-in-out';
+          index--;
+          updateCarousel();
+        }, 20);
+      } else {
+        index--;
+        updateCarousel();
+      }
+    }
+
+    document.querySelector('.carousel-btn.next').addEventListener('click', nextSlide);
+    document.querySelector('.carousel-btn.prev').addEventListener('click', prevSlide);
+
+    // Modal simples para exibir conteúdo
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('ver-mais')) {
+        const day = e.target.closest('.card').querySelector('h3').textContent;
+        modalTitle.textContent = day;
+        if(day=="Monday"){
+          modalDesc.textContent = `This day, they have a normal routine with instrument pratice from morning untill half of the afternoon. After that, they usually use this time for training more instruments, but without anyone watching them.`;
+        }
+        if(day=="Tuesday"){
+          modalDesc.textContent = `This day is exactly like Thursday, they have a normal routine with a superiority test in the morning and singing training on midday. At night, Agni takes them to concerts to sing and increase their popularity, which works partially, since they are talented but their style doesn't cherish all Segyens. But the human pets that watch with their owners always look interested and interact with them later. There is nothing that indicates what do they do on the next 10 minutes`;
+        }
+        if(day=="Wednesday"){
+          modalDesc.textContent = `This day, the tests are quite harder then usual, including the instrument pratice, the singing pratice, and the dance pratice. They are almost always exhausted after this training, and usually goes to the dormitory to sleep. The routine can't be considered normal, since they wake up earlier, go to sleep earlier and never eat properly.`;
+        }
+        if(day=="Thursday"){
+          modalDesc.textContent = `This day is exactly like Tuesday, they have a normal routine with a superiority test in the morning and singing training on midday. At night, Agni takes them to concerts to sing and increase their popularity, which works partially, since they are talented but their style doesn't cherish all Segyens. But the human pets that watch with their owners always look interested and interact with them later. There is nothing that indicates what do they do on the next 10 minutes.`;
+        }
+        if(day=="Friday"){
+          modalDesc.textContent = `This is their favorite day! The only test they have is the image creation pratice, which is one of the easiest for them, only losing to the instrument pratice. 14.`;
+        }
+        if(day=="Saturday"){
+          modalDesc.textContent = `Saturday is not a free day, since they have to work on songs to publish under their own name. But the routine is lighter than the other days. Hvs ysm tcf hvs qfmdhc ct Gibrom wg "GVO3"`;
+        }
+        if(day=="Sunday"){
+          modalDesc.textContent = ` The same thing as saturday.
+          
+          FvmWWeILKqw1MW4-fscWY-gUnyj0PCqhLRV49Vp2NJv25SHdsmkXNtvP-FtE5xTgjoNmHfLdxEelTKWfkbcsYA`;
+        }
+        modal.classList.add('open-modal');
+      }
+    });
+  </script>
+</body>
+</html>

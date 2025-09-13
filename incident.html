@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incident</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .video-background {
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      color: white;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    #bt_back{
+      width: 120px;
+      height: 50px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      background-color: #555;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-family: Arial, sans-serif;
+    }
+    #bt_back:hover{
+        transform: scale(1.2);
+        font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <video class="video-background" autoplay muted loop playsinline>
+    <source src="images/WhatsApp Video 2025-09-04 at 20.31.56.mp4" type="video/mp4" />
+    Seu navegador não suporta vídeos em HTML5.
+  </video>
+
+  <div class="content">
+    <button id="bt_back">Go back</button>
+  </div>
+
+  <script src="incident.js"></script>
+
+  <!-- Redimensionamento do vídeo -->
+  <script>
+    function resizeVideo() {
+      const video = document.querySelector('.video-background');
+      const bt_back = document.querySelector("#bt_back")
+      bt_back.addEventListener("click", ()=>{
+        window.location.href = "answer.html";
+      })
+      const windowWidth = window.innerWidth;
+      const windowHeight = window.innerHeight;
+      const videoRatio = video.videoWidth / video.videoHeight;
+      const windowRatio = windowWidth / windowHeight;
+
+      if (windowRatio < videoRatio) {
+        video.style.width = 'auto';
+        video.style.height = '100vh';
+      } else {
+        video.style.width = '100vw';
+        video.style.height = 'auto';
+      }
+
+      video.style.position = 'fixed';
+      video.style.top = '50%';
+      video.style.left = '50%';
+      video.style.transform = 'translate(-50%, -50%)';
+      video.style.zIndex = '-1';
+      video.style.objectFit = 'cover';
+    }
+
+    const video = document.querySelector('.video-background');
+    video.addEventListener('loadedmetadata', resizeVideo);
+    window.addEventListener('resize', resizeVideo);
+  </script>
+</body>
+</html>
